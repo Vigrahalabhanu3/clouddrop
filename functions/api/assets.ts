@@ -27,7 +27,7 @@ interface CloudinarySearchResponse {
   total_count?: number;
 }
 
-export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+export async function handleGetAssets(request: Request, env: Env): Promise<Response> {
   const status = getServerConfigStatus(env);
   if (!status.configured || !status.cloudName || !env.CLOUDINARY_API_KEY || !env.CLOUDINARY_API_SECRET) {
     return jsonResponse(
@@ -58,7 +58,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const searchBody: Record<string, unknown> = {
-    expression: expressions.length > 0 ? expressions.join(' AND ') : 'resource_type:image OR resource_type:video OR resource_type:raw',
+    expression:
+      expressions.length > 0
+        ? expressions.join(' AND ')
+        : 'resource_type:image OR resource_type:video OR resource_type:raw',
     max_results: 30,
     sort_by: [{ created_at: 'desc' }],
   };
@@ -93,14 +96,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     nextCursor: data.next_cursor || null,
     totalCount: data.total_count ?? data.resources?.length ?? 0,
   });
-};
+}
 
 interface DeleteAssetBody {
   publicId?: string;
   resourceType?: 'image' | 'video' | 'raw';
 }
 
-export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
+export async function handleDeleteAsset(request: Request, env: Env): Promise<Response> {
   const status = getServerConfigStatus(env);
   if (!status.configured || !status.cloudName || !env.CLOUDINARY_API_KEY || !env.CLOUDINARY_API_SECRET) {
     return jsonResponse(
@@ -158,4 +161,10 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   return jsonResponse({ ok: true, result: result.result || 'ok' });
-};
+}
+
+export const onRequestGet: PagesFunction<Env> = async ({ request, env }) =>
+  handleGetAssets(request, env);
+
+export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) =>
+  handleDeleteAsset(request, env);

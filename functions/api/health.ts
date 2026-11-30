@@ -1,6 +1,6 @@
 import { Env, getServerConfigStatus, jsonResponse } from './_cloudinary';
 
-export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
+export async function handleHealth(env: Env): Promise<Response> {
   const status = getServerConfigStatus(env);
 
   return jsonResponse({
@@ -9,4 +9,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
     cloudName: status.cloudName,
     folder: status.folder,
   });
-};
+}
+
+export const onRequestGet: PagesFunction<Env> = async ({ env }) => handleHealth(env);

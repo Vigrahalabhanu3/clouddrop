@@ -5,7 +5,7 @@ interface SignUploadBody {
   publicId?: string;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export async function handleSignUpload(request: Request, env: Env): Promise<Response> {
   const status = getServerConfigStatus(env);
   if (!status.configured || !status.cloudName || !env.CLOUDINARY_API_KEY || !env.CLOUDINARY_API_SECRET) {
     return jsonResponse(
@@ -46,4 +46,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     cloudName: status.cloudName,
     folder,
   });
-};
+}
+
+export const onRequestPost: PagesFunction<Env> = async ({ request, env }) =>
+  handleSignUpload(request, env);
