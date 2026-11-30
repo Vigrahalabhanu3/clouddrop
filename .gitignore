@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local environment & secrets (NEVER commit real secrets)
+.env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.local
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Logs & OS files
+*.log
+.DS_Store

@@ -1,0 +1,7 @@
+# Cloudflare Pages Functions local development secrets (.dev.vars)
+# Copy this file to .dev.vars and fill in your real Cloudinary credentials.
+# Never commit .dev.vars to Git!
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+CLOUDINARY_UPLOAD_FOLDER=clouddrop
