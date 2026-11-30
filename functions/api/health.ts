@@ -8,6 +8,7 @@ export async function handleHealth(env: Env): Promise<Response> {
     mode: status.configured ? 'signed' : 'unconfigured',
     cloudName: status.cloudName,
     folder: status.folder,
+    missing: status.missing,
   });
 }
 

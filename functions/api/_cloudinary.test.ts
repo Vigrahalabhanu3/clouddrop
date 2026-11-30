@@ -21,6 +21,7 @@ describe('Cloudflare Pages Cloudinary helpers', () => {
       configured: false,
       cloudName: null,
       folder: 'clouddrop',
+      missing: ['CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'],
     });
 
     expect(
@@ -34,6 +35,7 @@ describe('Cloudflare Pages Cloudinary helpers', () => {
       configured: true,
       cloudName: 'my-cloud',
       folder: 'uploads',
+      missing: [],
     });
   });
 

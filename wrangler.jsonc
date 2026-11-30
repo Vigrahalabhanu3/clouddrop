@@ -3,6 +3,10 @@
   "name": "clouddrop",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-30",
+  "vars": {
+    "CLOUDINARY_CLOUD_NAME": "dzu7g2yts",
+    "CLOUDINARY_UPLOAD_FOLDER": "clouddrop"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

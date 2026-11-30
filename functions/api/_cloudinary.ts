@@ -9,6 +9,7 @@ export interface ServerConfigStatus {
   configured: boolean;
   cloudName: string | null;
   folder: string;
+  missing: string[];
 }
 
 export function getServerConfigStatus(env: Env): ServerConfigStatus {
@@ -17,10 +18,16 @@ export function getServerConfigStatus(env: Env): ServerConfigStatus {
   const apiSecret = env.CLOUDINARY_API_SECRET?.trim() || null;
   const folder = env.CLOUDINARY_UPLOAD_FOLDER?.trim() || 'clouddrop';
 
+  const missing: string[] = [];
+  if (!cloudName) missing.push('CLOUDINARY_CLOUD_NAME');
+  if (!apiKey) missing.push('CLOUDINARY_API_KEY');
+  if (!apiSecret) missing.push('CLOUDINARY_API_SECRET');
+
   return {
-    configured: Boolean(cloudName && apiKey && apiSecret),
+    configured: missing.length === 0,
     cloudName,
     folder,
+    missing,
   };
 }
 

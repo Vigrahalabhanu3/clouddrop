@@ -23,6 +23,7 @@ export interface HealthStatus {
   mode: UploadMode;
   cloudName: string | null;
   folder: string;
+  missing?: string[];
 }
 
 export interface UnsignedConfig {

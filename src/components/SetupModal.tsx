@@ -173,12 +173,19 @@ export function SetupModal({ open, health, onClose, onConfigUpdated }: SetupModa
                     : 'border-slate-800 bg-slate-950 text-slate-300'
                 }`}
               >
-                Status:{' '}
-                <strong>
-                  {health.mode === 'signed'
-                    ? `Active (${health.cloudName})`
-                    : 'Server credentials not detected'}
-                </strong>
+                <p>
+                  Status:{' '}
+                  <strong>
+                    {health.mode === 'signed'
+                      ? `Active (${health.cloudName})`
+                      : 'Server credentials not detected'}
+                  </strong>
+                </p>
+                {health.missing && health.missing.length > 0 && (
+                  <p className="mt-1.5 text-[11px] text-amber-300">
+                    Missing at runtime: <code className="font-mono">{health.missing.join(', ')}</code>
+                  </p>
+                )}
               </div>
 
               <p className="text-slate-400">
